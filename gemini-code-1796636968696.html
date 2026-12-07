@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nama Kamu — Personal Website</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --sky-50: #f0f9ff;
+      --sky-100: #e0f2fe;
+      --sky-200: #bae6fd;
+      --sky-400: #38bdf8;
+      --sky-500: #0ea5e9;
+      --sky-600: #0284c7;
+      --sky-700: #0369a1;
+      --slate-900: #0f172a;
+      --slate-600: #475569;
+      --white: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--sky-50);
+      color: var(--slate-900);
+      line-height: 1.65;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--sky-100);
+    }
+
+    .nav-container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 16px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: var(--sky-600);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--slate-600);
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--sky-600);
+    }
+
+    .hero {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 80px 24px 64px;
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--sky-100);
+      color: var(--sky-700);
+      font-weight: 600;
+      font-size: 0.85rem;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: 2.75rem;
+      line-height: 1.18;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(135deg, var(--sky-500), var(--sky-700));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      color: var(--slate-600);
+      font-size: 1.08rem;
+      margin-bottom: 28px;
+      max-width: 560px;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--sky-500), var(--sky-600));
+      color: var(--white);
+      padding: 12px 24px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 600;
+      box-shadow: 0 10px 20px -6px rgba(14, 165, 233, 0.45);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 24px -6px rgba(14, 165, 233, 0.55);
+    }
+
+    .btn-secondary {
+      background: var(--white);
+      color: var(--sky-700);
+      border: 1px solid var(--sky-200);
+      padding: 12px 24px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: background 0.2s;
+    }
+
+    .btn-secondary:hover {
+      background: var(--sky-100);
+    }
+
+    .profile-card {
+      background: linear-gradient(160deg, var(--sky-400), var(--sky-600));
+      border-radius: 24px;
+      padding: 28px;
+      color: var(--white);
+      text-align: center;
+      box-shadow: 0 20px 35px -10px rgba(2, 132, 199, 0.35);
+    }
+
+    .avatar-placeholder {
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.22);
+      border: 3px solid rgba(255, 255, 255, 0.7);
+      margin: 0 auto 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.2rem;
+      font-weight: 800;
+    }
+
+    .profile-card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 4px;
+    }
+
+    .profile-card p {
+      color: var(--sky-100);
+      font-size: 0.9rem;
+      margin-bottom: 0;
+    }
+
+    section {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 56px 24px;
+    }
+
+    .section-title {
+      font-size: 1.75rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    .section-subtitle {
+      color: var(--slate-600);
+      margin-bottom: 32px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 22px;
+    }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--sky-100);
+      border-radius: 18px;
+      padding: 26px;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 30px -12px rgba(14, 165, 233, 0.18);
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--sky-600);
+      background: var(--sky-50);
+      padding: 4px 10px;
+      border-radius: 8px;
+      margin-bottom: 12px;
+    }
+
+    .card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      color: var(--slate-600);
+      font-size: 0.95rem;
+    }
+
+    .contact-box {
+      background: linear-gradient(135deg, var(--sky-600), var(--sky-700));
+      color: var(--white);
+      border-radius: 24px;
+      padding: 44px 32px;
+      text-align: center;
+    }
+
+    .contact-box h2 {
+      font-size: 1.85rem;
+      margin-bottom: 10px;
+    }
+
+    .contact-box p {
+      color: var(--sky-100);
+      max-width: 520px;
+      margin: 0 auto 24px;
+    }
+
+    .contact-links {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .contact-links a {
+      background: var(--white);
+      color: var(--sky-700);
+      padding: 10px 20px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 32px 24px;
+      color: var(--slate-600);
+      font-size: 0.88rem;
+    }
+
+    @media (max-width: 768px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding-top: 48px;
+      }
+      .hero h1 {
+        font-size: 2.1rem;
+      }
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <a href="#" class="logo">NamaKamu.</a>
+      <ul class="nav-links">
+        <li><a href="#tentang">Tentang</a></li>
+        <li><a href="#karya">Proyek & Pengalaman</a></li>
+        <li><a href="#kontak">Kontak</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <div class="hero">
+    <div>
+      <span class="badge">Selamat Datang di Ruang Digital Saya</span>
+      <h1>Halo, Saya <span>Nama Lengkap Kamu</span></h1>
+      <p>
+        Tuliskan deskripsi singkat tentang dirimu di sini—misalnya fokus studi, minat utama, atau hal yang sedang kamu kembangkan saat ini.
+      </p>
+      <div class="btn-group">
+        <a href="#karya" class="btn-primary">Lihat Portofolio</a>
+        <a href="#kontak" class="btn-secondary">Hubungi Saya</a>
+      </div>
+    </div>
+
+    <div class="profile-card">
+      <div class="avatar-placeholder">NK</div>
+      <h3>Nama Lengkap Kamu</h3>
+      <p>Peran / Status • Kota, Indonesia</p>
+    </div>
+  </div>
+
+  <section id="tentang">
+    <h2 class="section-title">Tentang Saya</h2>
+    <p class="section-subtitle">Ringkasan latar belakang, keahlian, dan ketertarikan utama.</p>
+    <div class="grid-3">
+      <div class="card">
+        <span class="tag">Latar Belakang</span>
+        <h3>Pendidikan & Fokus</h3>
+        <p>Jelaskan secara singkat latar belakang akademik atau bidang keilmuan yang sedang kamu tekuni.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Keahlian</span>
+        <h3>Minat & Kemampuan</h3>
+        <p>Cantumkan 3–4 keahlian utama seperti riset, analisis, manajemen proyek, atau komunikasi publik.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Aktivitas</span>
+        <h3>Organisasi & Komunitas</h3>
+        <p>Ceritakan peran aktifmu di organisasi, kepanitiaan, atau kegiatan sosial yang relevan.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="karya">
+    <h2 class="section-title">Proyek & Pengalaman</h2>
+    <p class="section-subtitle">Beberapa karya, tulisan, atau inisiatif yang pernah dikerjakan.</p>
+    <div class="grid-3">
+      <div class="card">
+        <span class="tag">Proyek 01</span>
+        <h3>Judul Proyek Pertama</h3>
+        <p>Deskripsi singkat mengenai tujuan proyek, peranmu di dalamnya, dan hasil yang dicapai.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Proyek 02</span>
+        <h3>Judul Proyek Kedua</h3>
+        <p>Deskripsi singkat mengenai studi kasus, karya tulis, atau kegiatan yang pernah kamu pimpin.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Proyek 03</span>
+        <h3>Judul Proyek Ketiga</h3>
+        <p>Deskripsi singkat mengenai kolaborasi tim atau inisiatif menarik lainnya.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="kontak">
+    <div class="contact-box">
+      <h2>Mari Terhubung</h2>
+      <p>Tertarik berdiskusi, berkolaborasi, atau sekadar menyapa? Silakan hubungi melalui tautan di bawah ini.</p>
+      <div class="contact-links">
+        <a href="mailto:emailkamu@example.com">Email</a>
+        <a href="https://linkedin.com" target="_blank">LinkedIn</a>
+        <a href="https://instagram.com" target="_blank">Instagram</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    &copy; 2026 Nama Lengkap Kamu. Dibuat dengan GitHub Pages.
+  </footer>
+
+</body>
+</html>
